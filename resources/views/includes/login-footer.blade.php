@@ -1,0 +1,3 @@
+<footer>
+        COPYRIGHT © 2025 KEPTO FINTECH PVT. LTD. - ALL RIGHTS RESERVED.
+    </footer>

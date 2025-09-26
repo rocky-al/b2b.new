@@ -1,0 +1,203 @@
+.login_section {
+    padding-top: 100px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to bottom, #0072ff, #00c6ff);
+}
+
+.login_section .login_container {
+  width: 90%;
+  max-width: 950px;
+  background: #fff;
+  border-radius: 20px;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Left welcome */
+.login_section .welcome {
+  flex: 1;
+  background: linear-gradient(135deg, #0066cc, #0099ff);
+  color: #fff;
+  padding: 60px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  border-radius: 0 50% 50% 0 / 0 100% 100% 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.login_section .welcome h1,
+.login_section .welcome h3,
+.login_section .welcome p {
+  position: relative;
+  z-index: 2;
+}
+
+.login_section .circle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #0099ff, #0052cc);
+  z-index: 1;
+}
+
+.login_section .circle.big {
+  width: 300px;
+  height: 300px;
+  bottom: -100px;
+  left: -80px;
+}
+
+.login_section .circle.small {
+  width: 180px;
+  height: 180px;
+  bottom: 50px;
+  left: 200px;
+}
+
+.login_section .circle.right {
+  width: 140px;
+  height: 140px;
+  bottom: -60px;
+  right: -60px;
+}
+
+/* Right login */
+.login_section .login {
+  flex: 1;
+  padding: 60px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login_section .login h2 {
+  margin-bottom: 10px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #222;
+}
+
+.login_section .login p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.login_section .input-box {
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.login_section .input-box input {
+  width: 100%;
+  padding: 12px 40px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+  background: #f7f7f7;
+}
+
+.login_section .input-box i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #777;
+  font-size: 15px;
+}
+
+.login_section .show-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 12px;
+  color: #0072ff;
+  font-weight: bold;
+}
+
+.login_section .options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.login_section .options label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.login_section .options a {
+  color: #0072ff;
+  text-decoration: none;
+}
+
+.login_section .btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: 0.3s;
+}
+
+.login_section .btn-primary {
+  background: #003d99;
+  color: #fff;
+}
+
+.login_section .btn-primary:hover {
+  background: #002b70;
+}
+
+.login_section .btn-outline {
+  background: #fff;
+  border: 1px solid #333;
+  color: #333;
+}
+
+.login_section .btn-outline:hover {
+  background: #f2f2f2;
+}
+
+.login_section .signup {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.login_section .signup a {
+  color: #0072ff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .login_section .login_container {
+    flex-direction: column;
+    border-radius: 15px;
+  }
+
+  .login_section .welcome {
+    border-radius: 15px 15px 0 0;
+    text-align: center;
+  }
+
+  .login_section .login {
+    padding: 40px 20px;
+  }
+}

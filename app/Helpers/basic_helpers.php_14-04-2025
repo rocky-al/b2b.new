@@ -1,0 +1,157 @@
+<?php
+use Illuminate\Http\Request;
+use Carbon\Carbon;
+
+if (!function_exists('pr')) {
+    function pr($arr, $isDie = false)
+    {
+        echo '<pre>';
+        print_r($arr);
+        echo '</pre>';
+        if ($isDie == true) {
+            die;
+        }
+    }
+}
+
+if (!function_exists('generateRandomString')) {
+    function generateRandomString($length = 32)
+    {
+        $characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $charactersLength = strlen($characters);
+        $randomString = '';
+        for ($i = 0; $i < $length; $i++) {
+            $randomString .= $characters[rand(0, $charactersLength - 1)];
+        }
+        return $randomString;
+    }
+}
+
+if (!function_exists('assets_url')) {
+
+    function assets_url($folder, $path)
+    {
+        $url = asset('public/assets/' . $folder . '/' . $path);
+
+        return $url;
+    }
+}
+
+if (!function_exists('convertToAppTimezone')) {
+    /**
+     * Convert UTC time to application timezone
+     *
+     * @param mixed $utcTime
+     * @param string $format
+     * @return string|null
+     */
+    function convertToAppTimezone($utcTime, $format = 'Y-m-d H:i:s')
+    {
+        if (empty($utcTime)) {
+            return null;
+        }
+
+        try {
+            // Check if $utcTime is an instance of MongoDB\BSON\UTCDateTime
+            if ($utcTime instanceof \MongoDB\BSON\UTCDateTime) {
+                // Convert MongoDB BSON UTCDateTime to timestamp
+                $utcTime = $utcTime->toDateTime()->getTimestamp();
+            }
+
+            // Check if $utcTime is a numeric value (timestamp)
+            if (is_numeric($utcTime)) {
+                if (strlen($utcTime) > 10) {
+                    // Convert milliseconds to seconds
+                    $utcTime = $utcTime / 1000;
+                }
+                // Create Carbon instance from timestamp
+                $parsedDate = Carbon::createFromTimestamp($utcTime);
+            } else {
+                // If $utcTime is not numeric, assume it's a date string
+                $parsedDate = Carbon::parse($utcTime, 'UTC'); // Assume input is UTC if string
+            }
+
+            // Convert to application timezone and format
+            $newDate = $parsedDate->setTimezone(config('app.timezone'))->format($format);
+            $newDate = date('Y-m-d H:i:s', strtotime($newDate));
+            return $newDate;
+        } catch (\Exception $e) {
+            // Log the error or return null for invalid inputs
+            \Log::error("convertToAppTimezone error: {$e->getMessage()}");
+            return null;
+        }
+    }
+}
+
+if (!function_exists('upload_files')) {
+
+    function upload_files($filePath, $file, $file_name = '')
+    {
+        if (!empty($filePath) && !empty($file)) {
+
+            if ($file->move($filePath, $file_name)) {
+                return true;
+            } else {
+                return false;
+            }
+
+            // move to s3
+            /* if (Storage::disk('s3')->put($filePath, file_get_contents($file), ['ACL' => 'public-read'])) {
+                return true;
+            } else {
+                return false;
+            } */
+        } else {
+            return false;
+        }
+    }
+}
+
+if (!function_exists('get_files')) {
+
+    function get_files($path)
+    {
+        if (!empty($path)) {
+
+            // asset('public/assets/' . $folder . '/' . $path);
+            if (asset('public/assets/' . $path)) {
+                return asset('public/assets/' . $path);
+            } else {
+                return false;
+            }
+
+            // get from s3
+            /* $file = Storage::disk('s3')->get($path);
+            if (!empty($file)) {
+                return env('AWS_ENDPOINT') . '/' . env('AWS_BUCKET') . '/' . $path;
+            } else {
+                return false;
+            } */
+        } else {
+            return false;
+        }
+    }
+}
+
+if (!function_exists('unlink_files')) {
+    function unlink_files($path)
+    {
+        if (!empty($path)) {
+
+            if (unlink($path)) {
+                return true;
+            } else {
+                return false;
+            }
+
+            // unlink from s3
+            /* if (Storage::disk('s3')->delete($path)) {
+                return true;
+            } else {
+                return false;
+            } */
+        } else {
+            return false;
+        }
+    }
+}
